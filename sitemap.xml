@@ -13,6 +13,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://anchr.life/leader-mode/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://anchr.life/family-quests/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://anchr.life/about/</loc>
     <priority>0.6</priority>
   </url>

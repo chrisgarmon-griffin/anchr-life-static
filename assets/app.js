@@ -95,6 +95,24 @@ $('#reset-time').addEventListener('click',()=>{
 
 }
 
+// Leader Mode moments: every panel is in the page, this only switches the visible one.
+const moments=$$('[data-moment]'), momentPanels=$$('[data-moment-panel]');
+function showMoment(button) {
+  moments.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+  momentPanels.forEach(panel=>panel.classList.toggle('is-active',panel.id===button.getAttribute('aria-controls')));
+}
+moments.forEach(button=>button.addEventListener('click',()=>showMoment(button)));
+if(moments.length)showMoment(moments[0]);
+
+// Family Quests open on the visitor's current month.
+const questMonths=$$('[data-quest-month]');
+let questIndex=new Date().getMonth();
+function showQuests() {questMonths.forEach((panel,index)=>{panel.hidden=index!==questIndex;});}
+$$('[data-quest-step]').forEach(button=>button.addEventListener('click',()=>{
+  questIndex=(questIndex+Number(button.dataset.questStep)+12)%12;showQuests();
+}));
+if(questMonths.length)showQuests();
+
 // Restore a closed mobile menu when crossing back into the desktop layout.
 const desktop=window.matchMedia?.('(min-width:1061px)');
 desktop?.addEventListener?.('change',event=>{if(event.matches)closeMenu();});
