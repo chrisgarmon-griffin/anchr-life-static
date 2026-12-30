@@ -31,3 +31,42 @@ footer{padding-top:40px;padding-bottom:24px}.footer-top{display:flex;align-items
 @media print{.site-header,.site-footer,.cta-wrap,.article-cta{display:none}.article-header,.legal-header{background:white;color:black}.prose,.article-deck{color:black}}
 /* Progressive enhancement: retain the product tour when scripts are unavailable. */
 html:not(.js) [data-product-panel][hidden]{display:block!important;margin-top:32px}
+
+/* Leader Mode moments and Family Quests */
+.moments{display:grid;grid-template-columns:minmax(240px,1fr) 1.9fr;gap:clamp(24px,4vw,56px);align-items:start}
+.moment-picker{display:none}
+.js .moment-picker{display:grid}
+html:not(.js) .moments{grid-template-columns:1fr}
+.moment-picker button{min-height:60px;padding:14px 4px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--muted);text-align:left;font-size:1.0625rem;line-height:1.4;transition:color .2s,padding-left .35s cubic-bezier(.22,1,.36,1)}
+.moment-picker button:hover{color:var(--ink)}
+.moment-picker button[aria-pressed=true]{color:var(--gold);padding-left:16px;font-weight:500}
+.moment-stage{display:grid;gap:24px}
+.js .moment-stage{gap:0}
+.moment{background:var(--paper);color:var(--paper-ink);border-radius:var(--radius);padding:clamp(24px,3vw,40px)}
+/* Panels share one grid cell so the card never changes height between moments. */
+.js .moment{grid-area:1/1;visibility:hidden;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .45s cubic-bezier(.22,1,.36,1),visibility .35s}
+.js .moment.is-active{visibility:visible;opacity:1;transform:none}
+.moment h3{font-size:2.1rem;line-height:1.15;margin-bottom:20px}
+.moment h4{font:600 .9375rem/1.5 var(--font);color:#725115;margin:0 0 4px}
+.moment p,.moment ol{margin:0 0 20px;max-width:60ch}
+.moment ol{padding-left:22px}
+.moment li{margin-bottom:6px;padding-left:4px}
+.moment blockquote{margin:0;font-family:var(--display);font-size:1.7rem;line-height:1.3;font-weight:600;max-width:34ch}
+.moments-more{margin-top:32px}
+.quest-layout{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(40px,7vw,104px);align-items:center}
+.quest-copy .lede{margin:24px 0;max-width:44ch}
+.quest-board{background:var(--paper);color:var(--paper-ink);border-radius:var(--radius);padding:clamp(24px,3vw,40px)}
+.quest-board h3{font-size:2.4rem;margin-bottom:8px}
+.quest-board ul{list-style:none;margin:0;padding:0;min-height:26em}
+.quest-board li{padding:16px 0;border-bottom:1px solid #d7dbd7}
+.quest-board li:last-child{border-bottom:0}
+.quest-board strong{display:block;font-weight:600;font-size:1.0625rem}
+.quest-board li span{color:var(--paper-muted);font-size:.9375rem}
+.quest-nav{display:none;justify-content:space-between;border-top:1px solid #d7dbd7;padding-top:16px}
+.js .quest-nav{display:flex}
+.quest-nav button{min-height:44px;padding:0 4px;border:0;background:none;color:#725115;font-weight:600;font-size:.9375rem}
+.quest-nav button:hover{text-decoration:underline;text-underline-offset:4px}
+.moment-picker button:focus-visible{outline-offset:0}
+.quest-board :focus-visible{outline-color:#8c681e}
+@media(max-width:900px){.moments,.quest-layout{grid-template-columns:1fr}.js .moment-picker{display:flex;overflow-x:auto;gap:8px;margin-inline:calc(var(--gutter)*-1);padding-inline:var(--gutter);scrollbar-width:none}.moment-picker button{flex:0 0 auto;max-width:240px;min-height:48px;border:1px solid var(--line);border-radius:4px;padding:10px 16px;font-size:.9375rem}.moment-picker button[aria-pressed=true]{padding-left:16px;border-color:var(--gold)}.quest-board ul{min-height:0}}
+@media print{.js .moment{visibility:visible;opacity:1;grid-area:auto}}
